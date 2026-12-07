@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>战地前线 · Web FPS Demo</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top-left">
+      <div class="stat-label">生命值 <span id="health-num">100</span></div>
+      <div class="bar"><div id="health-bar" class="bar-fill health"></div></div>
+      <div class="stat-label armor-label">防弹衣 <span id="armor-num">100</span></div>
+      <div class="bar"><div id="armor-bar" class="bar-fill armor"></div></div>
+    </div>
+
+    <div class="hud-top-center">
+      <div id="compass" class="compass">N</div>
+      <div class="compass-line"></div>
+      <div id="zone-timer" class="zone-timer">安全区将在 02:00 后缩小</div>
+    </div>
+
+    <div class="hud-top-right">
+      <div class="kills-title">淘汰</div>
+      <div id="kill-count" class="kill-count">0</div>
+      <div id="alive-count" class="alive-count">存活 5</div>
+    </div>
+
+    <div id="killfeed" class="killfeed"></div>
+    <div id="zone-warning" class="zone-warning hidden">⚠ 你正在安全区外！</div>
+
+    <div id="crosshair" class="crosshair">
+      <span class="ch top"></span><span class="ch bottom"></span>
+      <span class="ch left"></span><span class="ch right"></span>
+      <span class="ch dot"></span>
+    </div>
+    <div id="hitmarker" class="hitmarker">✕</div>
+
+    <div class="hud-bottom-left">
+      <canvas id="minimap" width="180" height="180"></canvas>
+      <div class="map-label">小地图 · ERANGEL 风格训练场</div>
+    </div>
+
+    <div class="hud-bottom-right">
+      <div id="weapon-name" class="weapon-name">M416 · 自动步枪</div>
+      <div class="ammo-line"><span id="ammo" class="ammo">30</span><span class="ammo-sep">/</span><span id="reserve" class="reserve">150</span></div>
+      <div id="reload-hint" class="reload-hint hidden">按 R 换弹</div>
+      <div class="hint-line">WASD 移动 · Shift 冲刺 · 空格 跳跃 · 右键 瞄准 · R 换弹</div>
+    </div>
+
+    <div id="damage-vignette" class="damage-vignette"></div>
+  </div>
+
+  <!-- 开始界面 -->
+  <div id="start-screen" class="overlay">
+    <div class="overlay-card">
+      <div class="tag">浏览器 3D 战术射击 · 技术演示</div>
+      <h1>战地前线<span> WEB FPS DEMO</span></h1>
+      <p class="subtitle">空降战场，搜集装备，淘汰对手。使用鼠标锁定视角，体验第一人称射击。</p>
+      <div class="controls-grid">
+        <div><b>W A S D</b><span>移动</span></div>
+        <div><b>鼠标</b><span>转动视角</span></div>
+        <div><b>左键</b><span>射击</span></div>
+        <div><b>右键</b><span>瞄准</span></div>
+        <div><b>Shift</b><span>冲刺</span></div>
+        <div><b>空格</b><span>跳跃</span></div>
+        <div><b>R</b><span>换弹</span></div>
+        <div><b>ESC</b><span>暂停</span></div>
+      </div>
+      <button id="start-btn" class="main-btn">点击开始战斗</button>
+      <p class="note">建议使用桌面端 Chrome / Edge 浏览器，点击后浏览器会锁定鼠标指针。</p>
+    </div>
+  </div>
+
+  <!-- 暂停界面 -->
+  <div id="pause-screen" class="overlay hidden">
+    <div class="overlay-card small">
+      <div class="tag">PAUSED</div>
+      <h2>游戏已暂停</h2>
+      <p class="subtitle">鼠标指针已解锁。点击下方按钮继续战斗。</p>
+      <button id="resume-btn" class="main-btn">继续战斗</button>
+    </div>
+  </div>
+
+  <!-- 阵亡界面 -->
+  <div id="gameover-screen" class="overlay hidden">
+    <div class="overlay-card small">
+      <div class="tag danger">ELIMINATED</div>
+      <h2>你已阵亡</h2>
+      <p class="subtitle">本局淘汰 <b id="final-kills">0</b> 名对手 · 存活 <b id="final-time">00:00</b></p>
+      <button id="restart-btn" class="main-btn">再来一局</button>
+    </div>
+  </div>
+
+  <div id="loading" class="overlay">
+    <div class="loading-card"><div class="loader"></div><p>正在加载战场...</p></div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
